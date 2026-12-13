@@ -110,3 +110,12 @@ jobs:
                 body,
               });
             }
+      - name: ChatGPT Integration
+        uses: kxxt/chatgpt-action@v0.3
+        with:
+          number: ${{ github.event.pull_request.number }}
+          sessionToken: ${{ secrets.CHATGPT_SESSION_TOKEN }}
+          mode: pr
+          split: yolo
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
